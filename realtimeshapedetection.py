@@ -10,7 +10,7 @@ def contour(img):
     for cnt in contours:
         area = cv2.contourArea(cnt)
         print(area)
-        if area > 500:  #to avoid noises
+        if area > 500:  
                 cv2.drawContours(imgcontour,cnt,-1,(255,0,0),1)
                 peri=cv2.arcLength(cnt,True)
                 print("Perimeter:",peri)
@@ -34,7 +34,7 @@ def contour(img):
                 cv2.putText(imgcontour,objtype,(int(x+(w/2)),int(y+(h/2))),cv2.FONT_HERSHEY_SIMPLEX,0.25,(0,0,0),1)
 
 while True:
-    success, img = cap.read()    #video input
+    success, img = cap.read()   
     if not success:
         continue
 
